@@ -57,10 +57,11 @@ header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-betw
 /* abertura */
 .hero{position:relative;padding-top:88px;padding-bottom:72px;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
 .hero-texto{display:flex;flex-direction:column;gap:28px}
-.hero-foto{display:none;margin:0;position:relative}
+.hero-foto{margin:0;position:relative;max-width:460px}
+.hero .provas{grid-column:1/-1}
 .hero-foto img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--linha2);box-shadow:0 40px 90px -40px rgba(255,214,10,.28)}
 .hero-foto figcaption{position:absolute;left:16px;bottom:16px;font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--linha2);border-radius:999px;padding:8px 12px;color:#e7e7e5}
-@media(min-width:1000px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}.hero-foto{display:block}h1{font-size:clamp(44px,5.2vw,68px)}}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}h1{font-size:clamp(44px,5.2vw,68px)}}
 .brilho{position:absolute;inset:-120px 0 auto 0;height:620px;pointer-events:none;background:radial-gradient(60% 55% at 78% 18%,rgba(255,214,10,.10),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(255,255,255,.05),transparent 70%)}
 .hero-texto,.hero-foto{position:relative}
 .provas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linha);border-radius:var(--raio);background:var(--sup);overflow:hidden}
@@ -92,10 +93,13 @@ section{position:relative}
 @media(min-width:1208px){.trilho{padding-left:calc((100vw - 1160px)/2 + 24px);scroll-padding-left:calc((100vw - 1160px)/2 + 24px)}}
 
 /* método */
-.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pilar{background:linear-gradient(180deg,var(--sup2),var(--sup));border:1px solid var(--linha);border-radius:var(--raio);padding:32px 28px;display:flex;flex-direction:column;gap:14px}
-.pilar .num{font:500 13px/1 "JetBrains Mono",monospace;color:var(--am);letter-spacing:.08em}
-.pilar p{color:var(--cinza)}
+.travas{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.trava{background:linear-gradient(180deg,var(--sup2),var(--sup));border:1px solid var(--linha);border-radius:var(--raio);padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.trava .num{font:500 13px/1 "JetBrains Mono",monospace;color:var(--cinza2);letter-spacing:.08em}
+.trava>p{color:var(--cinza)}
+.trava .solucao{margin-top:auto;padding-top:18px;border-top:1px solid var(--linha);display:flex;gap:12px;align-items:flex-start;color:#e7e7e5;font-size:15px;line-height:24px}
+.trava .solucao b{color:var(--am);font-weight:600}
+.trava .solucao .ico{width:20px;height:20px;margin-top:2px;color:var(--am)}
 
 /* o que recebe */
 .itens{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
@@ -177,7 +181,7 @@ footer nav .ico{width:18px;height:18px}
 .js [data-r].visto{opacity:1;transform:none}
 
 @media(max-width:900px){
-.pilares,.planos{grid-template-columns:1fr}
+.travas,.planos{grid-template-columns:1fr}
 .passos{grid-template-columns:1fr 1fr}
 .quem{grid-template-columns:1fr}
 .provas{grid-template-columns:1fr 1fr}.provas li:nth-child(3){border-left:0}.provas li:nth-child(n+3){border-top:1px solid var(--linha)}
@@ -202,13 +206,12 @@ h3{font-size:18px;line-height:24px}
 .cit blockquote{font-size:16px;line-height:26px}
 .provas li{font-size:13px;line-height:18px;gap:10px;padding:16px 14px}
 .provas .ico{width:18px;height:18px}
-#resultados .bloco{padding-top:44px}
 .bloco{padding-top:72px;padding-bottom:72px;gap:32px}
 .cab{gap:14px}
 .trilho{padding:4px 20px 8px;scroll-padding:0 20px}
 .slide{flex-basis:min(80vw,340px)}
 .controles{padding:0 20px;margin-top:16px}
-.pilar,.caixa{padding:26px 22px}
+.trava,.caixa{padding:26px 22px}
 .itens{grid-template-columns:1fr}
 .item{padding:22px 20px;gap:16px}
 .selo-ico{width:42px;height:42px;border-radius:11px}
@@ -263,7 +266,35 @@ h3{font-size:18px;line-height:24px}
 <p class="lead" data-r>Eu monto o seu treino a partir da sua rotina, corrijo a sua execução por vídeo e mostro a sua evolução em números a cada 4 semanas.</p>
 </div>
 <figure class="hero-foto" data-r><img src="../fotos/resultado-19.jpg" alt="Antes e depois de aluna da consultoria" width="800" height="1000"><figcaption>Aluna da consultoria</figcaption></figure>
+<ul class="provas" data-r>
+<li><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Correção por vídeo</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg>Resposta em até 24 horas</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-celular"/></svg>Seu treino no app</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg>Reavaliação a cada 4 semanas</li>
+</ul>
 </div>
+
+<section class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">O que trava o seu resultado</span><h2>Os 4 erros que deixam você <span class="am">no mesmo lugar</span></h2><p class="lead">Se você se reconheceu em algum, não é culpa sua: é o que acontece com quem treina sem método. Na consultoria, eu cuido de cada um deles com você.</p></div>
+<div class="travas">
+<div class="trava" data-r><span class="num">01</span><h3>Treino copiado</h3><p>O treino da influenciadora ou a ficha da academia não foram feitos para o seu corpo nem para a sua rotina.</p><p class="solucao"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg><span><b>Na consultoria:</b> eu monto o seu treino a partir da sua anamnese, da sua avaliação e dos dias que você tem.</span></p></div>
+<div class="trava" data-r><span class="num">02</span><h3>Carga que não sobe</h3><p>Sem progressão não tem evolução, e progressão se anota. Quem não anota a carga não sabe se está evoluindo.</p><p class="solucao"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg><span><b>Na consultoria:</b> você anota cada série no app, e eu acompanho a sua progressão toda semana.</span></p></div>
+<div class="trava" data-r><span class="num">03</span><h3>Execução que ninguém corrige</h3><p>Um detalhe errado no movimento tira o músculo do exercício, e, treinando sem ninguém olhando, você não percebe.</p><p class="solucao"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg><span><b>Na consultoria:</b> você grava o exercício, me manda e eu corrijo, com resposta em até 24 horas.</span></p></div>
+<div class="trava" data-r><span class="num">04</span><h3>Começar e parar</h3><p>O treino perfeito que você abandona perde para o treino que cabe na sua rotina.</p><p class="solucao"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg><span><b>Na consultoria:</b> o seu treino cabe na sua semana, e você fala comigo todos os dias pelo WhatsApp.</span></p></div>
+</div>
+</div></section>
+
+<section class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">Como funciona</span><h2>Como é o meu trabalho, <span class="am">do primeiro dia em diante</span></h2></div>
+<ol class="passos">
+<li class="passo" data-r><span class="quando">Logo após a compra</span><h3>Anamnese e fotos</h3><p>Você responde a anamnese e envia as fotos da avaliação postural, seguindo o Guia de fotos.</p></li>
+<li class="passo" data-r><span class="quando">Em seguida</span><h3>O seu planejamento</h3><p>Monto o seu protocolo de treino e coloco no app, com o treino de cada dia. O treino começa numa segunda-feira.</p></li>
+<li class="passo" data-r><span class="quando">Toda semana</span><h3>O seu treino no app</h3><p>Você treina e anota cargas e repetições. Tudo chega direto para mim, e é assim que eu acompanho você de perto.</p></li>
+<li class="passo" data-r><span class="quando">Todo dia</span><h3>Correção e WhatsApp</h3><p>Você me manda o vídeo do exercício, eu corrijo a sua execução e respondo as suas dúvidas.</p></li>
+<li class="passo" data-r><span class="quando">A cada 4 semanas</span><h3>Reavaliação e relatório</h3><p>Fotos novas, feedback do mês, comparação do antes e depois e o relatório de evolução.</p></li>
+<li class="passo" data-r><span class="quando">No fim do protocolo</span><h3>O próximo protocolo</h3><p>Com o que aprendemos neste protocolo, monto o próximo para você continuar evoluindo.</p></li>
+</ol>
+</div></section>
 
 <section id="resultados" class="divisa"><div class="bloco">
 <div class="wrap cab" data-r><span class="etq">Antes e depois</span><h2>Resultados de quem <span class="am">treina comigo</span></h2><p class="lead">A cada 4 semanas, comparo as suas fotos com as do começo. Arraste para ver mais.</p></div>
@@ -295,21 +326,6 @@ h3{font-size:18px;line-height:24px}
 <button type="button" class="seta" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" class="seta" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div></div>
-</div>
-<div class="wrap"><ul class="provas" data-r>
-<li><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Correção por vídeo</li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg>Resposta em até 24 horas</li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-celular"/></svg>Seu treino no app</li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg>Reavaliação a cada 4 semanas</li>
-</ul></div>
-</div></section>
-
-<section class="divisa"><div class="wrap bloco">
-<div class="cab" data-r><span class="etq">O método</span><h2>Treino com plano, <span class="am">correção e números</span></h2><p class="lead">Se você se esforça e não vê o corpo mudar, o que falta é método. Na consultoria, ele tem três partes.</p></div>
-<div class="pilares">
-<div class="pilar" data-r><span class="num">01</span><h3>Ciência sem complicação</h3><p>Cada escolha do seu treino tem um motivo, e eu explico esse motivo em palavras simples.</p></div>
-<div class="pilar" data-r><span class="num">02</span><h3>Acompanhamento de perto</h3><p>Você grava o exercício e me manda. Eu corrijo a execução e respondo em até 24 horas.</p></div>
-<div class="pilar" data-r><span class="num">03</span><h3>Evolução que dá para medir</h3><p>Você anota cargas e repetições no app. A cada 4 semanas, recebe o relatório com os seus recordes.</p></div>
 </div>
 </div></section>
 
@@ -349,29 +365,17 @@ h3{font-size:18px;line-height:24px}
 </div></section>
 
 <section class="divisa"><div class="wrap bloco">
-<div class="cab" data-r><span class="etq">Como funciona</span><h2>Do primeiro dia <span class="am">em diante</span></h2></div>
-<ol class="passos">
-<li class="passo" data-r><span class="quando">Logo após a compra</span><h3>Anamnese e fotos</h3><p>Você responde a anamnese e envia as fotos da avaliação postural, seguindo o Guia de fotos.</p></li>
-<li class="passo" data-r><span class="quando">Em seguida</span><h3>O seu planejamento</h3><p>Monto o seu protocolo de treino e coloco no app, com o treino de cada dia. O treino começa numa segunda-feira.</p></li>
-<li class="passo" data-r><span class="quando">Toda semana</span><h3>O seu treino no app</h3><p>Você treina e anota cargas e repetições. Tudo chega direto para mim, e é assim que eu acompanho você de perto.</p></li>
-<li class="passo" data-r><span class="quando">Todo dia</span><h3>Correção e WhatsApp</h3><p>Você me manda o vídeo do exercício, eu corrijo a sua execução e respondo as suas dúvidas.</p></li>
-<li class="passo" data-r><span class="quando">A cada 4 semanas</span><h3>Reavaliação e relatório</h3><p>Fotos novas, feedback do mês, comparação do antes e depois e o relatório de evolução.</p></li>
-<li class="passo" data-r><span class="quando">No fim do protocolo</span><h3>O próximo protocolo</h3><p>Com o que aprendemos neste protocolo, monto o próximo para você continuar evoluindo.</p></li>
-</ol>
-</div></section>
-
-<section class="divisa"><div class="wrap bloco">
 <div class="cab" data-r><span class="etq">Para quem é</span><h2>A consultoria é <span class="am">para você</span> se…</h2></div>
 <div class="quem">
 <div class="caixa sim" data-r><ul>
 <li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Você treina, se esforça e sente que não sai do lugar.</li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>A sua rotina é corrida e você precisa de um treino que caiba nela.</li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Você quer entender o porquê de cada exercício, e não só copiar uma ficha.</li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Você topa anotar o treino no app e gravar os exercícios para eu corrigir.</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Você quer ver a sua evolução em números, e não só no espelho.</li>
 </ul></div>
 <div class="caixa nao" data-r><h3>Não é para você se…</h3><ul>
-<li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Você procura um resultado garantido em 30 dias.</li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Você quer só uma ficha pronta, sem acompanhamento.</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Você quer só uma ficha pronta, sem ninguém acompanhando.</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Você não quer anotar o treino nem gravar os exercícios para correção.</li>
 </ul></div>
 </div>
 </div></section>
@@ -403,7 +407,6 @@ h3{font-size:18px;line-height:24px}
 <div class="duvidas" data-r>
 <details><summary>Como você me acompanha, se é tudo online?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Pelo app e pelo WhatsApp. O que você anota no app chega para mim, e eu leio o seu treino toda semana. Os exercícios, você grava e me manda: eu corrijo a execução e respondo em até 24 horas.</p></details>
 <details><summary>Quando eu começo?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Logo depois da compra, você responde a anamnese e manda as fotos. Com isso, eu monto o seu planejamento, e o treino começa numa segunda-feira.</p></details>
-<details><summary>Preciso ter nutricionista?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Não. Se você não tiver, eu monto uma sugestão alimentar com as suas calorias e a sua proteína, de acordo com a sua rotina. Se você já tiver, a alimentação continua com ele ou com ela.</p></details>
 <details><summary>Como funciona o pagamento?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>No cartão de crédito, o trimestral sai em até 3x e o semestral em até 6x, sem juros. No Pix, o pagamento é à vista.</p></details>
 <details><summary>E se eu me arrepender?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Você tem até 7 dias depois da compra para cancelar.</p></details>
 </div>
