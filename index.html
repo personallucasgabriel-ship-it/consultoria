@@ -330,7 +330,7 @@ h3{font-size:18px;line-height:24px}
 
 <section id="depoimentos" class="divisa"><div class="bloco">
 <div class="wrap cab" data-r><span class="etq">Depoimentos</span><h2>Nas palavras de <span class="am">quem treina comigo</span></h2><p class="lead">Mensagens que recebi de alunas e alunos da consultoria.</p></div>
-<div class="carrossel" data-carrossel data-r>
+<div class="carrossel" data-carrossel data-tempo="7000" data-r>
 <div class="trilho" tabindex="0" aria-label="Depoimentos de alunos">
 <figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Desde o começo acreditou em mim quando nem eu acreditava. […] Agora eu percebo quão importante foi ter um profissional como você por perto, que acabou se tornando um amigo.</blockquote></figure>
 <figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>No começo fechei a consultoria apenas por estética, mas vi que estou bem mais disposta, bem mais flexível. Sinto meu corpo menos inchado e já vi resultados, principalmente na perna.</blockquote></figure>
@@ -430,7 +430,11 @@ h3{font-size:18px;line-height:24px}
 
 <script>
 document.querySelectorAll('[data-carrossel]').forEach(function(c){
-  var t=c.querySelector('.trilho'), n=c.querySelector('.contador b'), total=t.querySelectorAll('.slide').length, parado=false, timer;
+  // Começa sempre na primeira e só passa sozinho quando está na tela.
+  // Para de vez quando a pessoa mexe nele (arrasta para o lado, setas, teclado).
+  var t=c.querySelector('.trilho'), n=c.querySelector('.contador b'), total=t.querySelectorAll('.slide').length,
+      tempo=+c.dataset.tempo||3500, parado=false, visivel=false, timer=null, x0=null, y0=null;
+  t.scrollLeft=0;
   function passo(){var s=t.querySelector('.slide');return s?s.getBoundingClientRect().width+16:300}
   function ir(d){
     var fim=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
@@ -439,11 +443,17 @@ document.querySelectorAll('[data-carrossel]').forEach(function(c){
   }
   function contar(){if(!n)return;var fim=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;var i=fim?total:Math.min(total,Math.round(t.scrollLeft/passo())+1);n.textContent=(i<10?'0':'')+i}
   t.addEventListener('scroll',function(){window.requestAnimationFrame(contar)},{passive:true});
+  function pausar(){clearInterval(timer);timer=null}
+  function parar(){parado=true;pausar()}
+  function rodar(){if(parado||timer||!visivel)return;timer=setInterval(function(){if(!document.hidden)ir(1)},tempo)}
   c.querySelectorAll('.seta').forEach(function(b){b.addEventListener('click',function(){parar();ir(+b.dataset.dir)})});
-  function parar(){parado=true;clearInterval(timer)}
-  ['pointerdown','touchstart','wheel','keydown'].forEach(function(e){t.addEventListener(e,parar,{passive:true})});
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    timer=setInterval(function(){if(!parado&&!document.hidden)ir(1)},3500);
+  t.addEventListener('touchstart',function(e){var p=e.touches[0];x0=p.clientX;y0=p.clientY},{passive:true});
+  t.addEventListener('touchmove',function(e){if(parado||x0===null)return;var p=e.touches[0],dx=Math.abs(p.clientX-x0),dy=Math.abs(p.clientY-y0);if(dx>10&&dx>dy)parar()},{passive:true});
+  t.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')parar()});
+  t.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))parar()},{passive:true});
+  t.addEventListener('keydown',parar);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){visivel=e.isIntersecting;if(visivel)rodar();else pausar()})},{threshold:.6}).observe(t);
   }
 });
 // Entrada suave das partes da página
