@@ -56,13 +56,10 @@ header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-betw
 /* abertura */
 .hero{position:relative;padding-top:88px;padding-bottom:72px;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
 .hero-texto{display:flex;flex-direction:column;gap:28px}
-.hero-foto{margin:0;position:relative;max-width:460px}
 .hero .provas{grid-column:1/-1}
-.hero-foto img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--linha2);box-shadow:0 40px 90px -40px rgba(255,214,10,.28)}
-.hero-foto figcaption{position:absolute;left:16px;bottom:16px;font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--linha2);border-radius:999px;padding:8px 12px;color:#e7e7e5}
-@media(min-width:1000px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}h1{font-size:clamp(44px,5.2vw,68px)}}
+@media(min-width:1000px){.hero{padding-top:112px;padding-bottom:88px}}
 .brilho{position:absolute;inset:-120px 0 auto 0;height:620px;pointer-events:none;background:radial-gradient(60% 55% at 78% 18%,rgba(255,214,10,.10),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(255,255,255,.05),transparent 70%)}
-.hero-texto,.hero-foto{position:relative}
+.hero-texto{position:relative}
 .provas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linha);border-radius:var(--raio);background:var(--sup);overflow:hidden}
 .provas li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;color:#d4d4d4;padding:20px 22px;border-left:1px solid var(--linha)}
 .provas li:first-child{border-left:0}
@@ -264,7 +261,6 @@ h3{font-size:18px;line-height:24px}
 <h1 data-r>O problema não é falta de esforço. É treinar <span class="am">no escuro.</span></h1>
 <p class="lead" data-r>Eu monto o seu treino a partir da sua rotina, corrijo a sua execução por vídeo e mostro a sua evolução em números a cada 4 semanas.</p>
 </div>
-<figure class="hero-foto" data-r><img src="fotos/resultado-19.jpg" alt="Antes e depois de aluna da consultoria" width="800" height="1000"><figcaption>Aluna da consultoria</figcaption></figure>
 <ul class="provas" data-r>
 <li><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Correção por vídeo</li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg>Resposta em até 24 horas</li>
