@@ -102,7 +102,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <span class="etq-am" style="align-self:flex-start">CONSULTORIA ONLINE</span>
 <h1>A evolução do seu treino começa <span class="am">agora</span></h1>
 <p class="cinza">Treino planejado para você, do primeiro ao último dia, com acompanhamento de perto toda semana.</p>
-<div class="acoes"><a class="btn" href="#planos">Ver os planos</a><a class="btn neutro" href="#resultados">Ver os resultados</a></div>
+<div class="acoes"><a class="btn neutro" href="#resultados">Ver os resultados</a></div>
 </div>
 
 <section id="resultados"><div class="bloco">
@@ -276,6 +276,38 @@ document.querySelectorAll('[data-carrossel]').forEach(function(c){
   if(salvo&&salvo.nome){
     mostrar(false);
     if(salvo.pendente)enviar(salvo).then(function(foi){if(foi){salvo.pendente=false;gravar(salvo)}});
+  }
+})();
+</script>
+<script>
+(function(){
+  // Contador de visitas: formulário "Consultoria Online · Visitas do site" (Drive, pasta da planilha Leads)
+  var FORM="https://docs.google.com/forms/d/e/1FAIpQLSdd8WHkmK9f2z3GABod5-PFzbFOUn-KZcgdY939ZsOQ7BDIEw/formResponse";
+  var CAMPO={evento:"entry.1385179073",origem:"entry.425285640",visitante:"entry.1019444079"};
+  function ler(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function gravar(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var busca=new URLSearchParams(location.search);
+  if(busca.has("eu"))gravar("consultoria:eu","1"); // o celular do Lucas não conta
+  if(ler("consultoria:eu")||navigator.webdriver||!/^https?:$/.test(location.protocol))return;
+  var hoje=new Date().toISOString().slice(0,10);
+  function origem(){
+    var de=busca.get("de");if(de)return de.slice(0,40);
+    try{var h=new URL(document.referrer).hostname.replace(/^(www|l|lm|m)\./,"");if(h&&h!==location.hostname)return h}catch(e){}
+    return "direto";
+  }
+  function contar(evento){
+    var corpo=new URLSearchParams();
+    corpo.set(CAMPO.evento,evento);corpo.set(CAMPO.origem,origem());corpo.set(CAMPO.visitante,id);
+    try{fetch(FORM,{method:"POST",mode:"no-cors",body:corpo,keepalive:true}).catch(function(){})}catch(e){}
+  }
+  var id=ler("consultoria:visitante");
+  if(!id){id=Math.random().toString(36).slice(2,10);gravar("consultoria:visitante",id);gravar("consultoria:dia",hoje);contar("Primeira visita")}
+  else if(ler("consultoria:dia")!==hoje){gravar("consultoria:dia",hoje);contar("Voltou")}
+  // Chegou até a parte dos valores (uma vez por dia)
+  var alvo=document.getElementById("planos");
+  if(alvo&&"IntersectionObserver" in window&&ler("consultoria:valores")!==hoje){
+    var obs=new IntersectionObserver(function(es){if(es[0].isIntersecting){obs.disconnect();gravar("consultoria:valores",hoje);contar("Chegou nos valores")}},{threshold:.3});
+    obs.observe(alvo);
   }
 })();
 </script>
