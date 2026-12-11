@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultoria Online · Lucas Gabriel</title>
+<meta name="description" content="Consultoria online de treino com Lucas Gabriel: treino montado para a sua rotina, correção dos exercícios por vídeo e a sua evolução medida a cada 4 semanas.">
+<meta property="og:title" content="Consultoria Online · Lucas Gabriel">
+<meta property="og:description" content="Treino montado para a sua rotina, correção dos exercícios por vídeo e a sua evolução medida a cada 4 semanas.">
+<meta property="og:image" content="../fotos/resultado-07.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%230a0a0a'/%3E%3Cpath fill='%23fafafa' d='M24 24H30V90H96V96H24Z M35 24H96V30H35Z M64 56H96V85H90V62H64Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--fundo:#0a0a0a;--sup:#121212;--sup2:#171717;--linha:rgba(255,255,255,.08);--linha2:rgba(255,255,255,.14);--texto:#f5f5f4;--cinza:#a1a1a1;--cinza2:#737373;--am:#ffd60a;--zap:#25d366;--raio:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/26px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-weight:800;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6.4vw,80px);line-height:1.02;max-width:920px}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.06;max-width:760px}
+h3{font-size:19px;line-height:25px;letter-spacing:-.01em}
+p{margin:0}
+.am{color:var(--am)}
+.cinza{color:var(--cinza)}
+.etq{display:inline-flex;align-items:center;gap:12px;font:600 12px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza)}
+.etq::before{content:"";width:28px;height:2px;background:var(--am)}
+.lead{font-size:19px;line-height:30px;color:var(--cinza);max-width:640px}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.selo-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--am);background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.22);flex:none}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:1px solid var(--linha2);color:var(--texto);background:transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.btn:hover{border-color:var(--texto)}
+.btn:active{transform:scale(.98)}
+.btn.cheio{background:var(--am);border-color:var(--am);color:#0a0a0a;font-family:Archivo,sans-serif;font-weight:800;font-size:17px}
+.btn.cheio:hover{background:#ffe14d;border-color:#ffe14d}
+.btn .ico-zap{width:20px;height:20px;color:var(--zap);flex:none}
+.btn.cheio .ico-zap{color:#0a0a0a}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.78);-webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;height:72px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.simbolo{width:34px;height:34px;flex:none}
+.marca span{font-family:Archivo,sans-serif;font-weight:800;font-size:15px;letter-spacing:.1em;white-space:nowrap;line-height:18px}
+.marca small{display:block;font:500 10px/14px Inter,sans-serif;letter-spacing:.32em;color:var(--cinza2)}
+.zap{min-height:44px;padding:10px 18px;font-size:15px}
+
+/* abertura */
+.hero{position:relative;padding-top:88px;padding-bottom:72px;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+.hero-texto{display:flex;flex-direction:column;gap:28px}
+.hero-foto{display:none;margin:0;position:relative}
+.hero-foto img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--linha2);box-shadow:0 40px 90px -40px rgba(255,214,10,.28)}
+.hero-foto figcaption{position:absolute;left:16px;bottom:16px;font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--linha2);border-radius:999px;padding:8px 12px;color:#e7e7e5}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}.hero-foto{display:block}h1{font-size:clamp(44px,5.2vw,68px)}}
+.brilho{position:absolute;inset:-120px 0 auto 0;height:620px;pointer-events:none;background:radial-gradient(60% 55% at 78% 18%,rgba(255,214,10,.10),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(255,255,255,.05),transparent 70%)}
+.hero-texto,.hero-foto{position:relative}
+.provas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linha);border-radius:var(--raio);background:var(--sup);overflow:hidden}
+.provas li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;color:#d4d4d4;padding:20px 22px;border-left:1px solid var(--linha)}
+.provas li:first-child{border-left:0}
+.provas .ico{width:20px;height:20px;color:var(--am)}
+
+/* seções */
+section{position:relative}
+.bloco{padding-top:112px;padding-bottom:112px;display:flex;flex-direction:column;gap:48px}
+.cab{display:flex;flex-direction:column;gap:18px}
+.divisa{border-top:1px solid var(--linha)}
+
+/* carrossel */
+.carrossel{position:relative}
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding:4px 24px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(80vw,360px);scroll-snap-align:start;margin:0}
+.slide img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linha)}
+.cit{flex-basis:min(84vw,380px);background:linear-gradient(180deg,var(--sup2),var(--sup));border:1px solid var(--linha);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;gap:20px}
+.aspas{width:30px;height:23px;fill:var(--am)}
+.cit blockquote{margin:0;font-size:17px;line-height:28px;color:#e7e7e5}
+.controles{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:1160px;margin:20px auto 0;padding:0 24px}
+.contador{font:500 13px/1 "JetBrains Mono",monospace;color:var(--cinza2);letter-spacing:.06em}
+.contador b{color:var(--texto);font-weight:500}
+.setas{display:flex;gap:10px}
+.seta{width:48px;height:48px;border-radius:999px;border:1px solid var(--linha2);background:transparent;color:var(--texto);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,color .2s}
+.seta:hover{border-color:var(--am);color:var(--am)}
+@media(min-width:1208px){.trilho{padding-left:calc((100vw - 1160px)/2 + 24px);scroll-padding-left:calc((100vw - 1160px)/2 + 24px)}}
+
+/* método */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pilar{background:linear-gradient(180deg,var(--sup2),var(--sup));border:1px solid var(--linha);border-radius:var(--raio);padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.pilar .num{font:500 13px/1 "JetBrains Mono",monospace;color:var(--am);letter-spacing:.08em}
+.pilar p{color:var(--cinza)}
+
+/* o que recebe */
+.itens{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.item{background:var(--fundo);padding:28px;display:flex;gap:18px;align-items:flex-start}
+.item div{display:flex;flex-direction:column;gap:6px}
+.item p{color:var(--cinza);font-size:15px;line-height:24px}
+
+/* como funciona */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;counter-reset:p}
+.passo{position:relative;padding-top:22px;border-top:1px solid var(--linha2);display:flex;flex-direction:column;gap:8px}
+.passo::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--cinza2)}
+.passo:first-child::before{background:var(--am);box-shadow:0 0 0 5px rgba(255,214,10,.15)}
+.quando{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--cinza2);text-transform:uppercase}
+.passo:first-child .quando{color:var(--am)}
+.passo p{color:var(--cinza);font-size:15px;line-height:24px}
+
+/* para quem é */
+.quem{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.caixa{border:1px solid var(--linha);border-radius:var(--raio);padding:32px 28px;background:var(--sup)}
+.caixa h3{margin-bottom:20px}
+.caixa ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.caixa li{display:flex;gap:14px;align-items:flex-start;color:#d4d4d4}
+.caixa li .ico{width:20px;height:20px;margin-top:3px}
+.sim .ico{color:var(--am)}
+.nao{background:transparent}
+.nao li{color:var(--cinza)}
+.nao .ico{color:var(--cinza2)}
+
+/* planos */
+.pedido{max-width:600px;background:linear-gradient(180deg,var(--sup2),var(--sup));border:1px solid var(--linha2);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:10px}
+.pedido .topo-pedido{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.pedido .topo-pedido p{font-size:17px;line-height:26px}
+.pedido label{font-weight:600;font-size:15px;margin-top:8px}
+.pedido input{width:100%;min-height:54px;padding:12px 16px;font:400 18px/1.3 Inter,system-ui,sans-serif;color:var(--texto);background:var(--fundo);border:1px solid var(--linha2);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.pedido input:focus{border-color:var(--am);outline:none;box-shadow:0 0 0 4px rgba(255,214,10,.12)}
+.pedido .btn{margin-top:14px;width:100%}
+.pedido .btn[disabled]{opacity:.7;cursor:wait}
+.erro{color:#ff8a80;font-size:15px;line-height:22px}
+.miuda{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--cinza2)}
+.miuda .ico{width:15px;height:15px;margin-top:2px}
+#lista-planos{display:flex;flex-direction:column;gap:32px;scroll-margin-top:96px}
+section{scroll-margin-top:72px}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plano{position:relative;background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.plano.destaque{background:linear-gradient(180deg,#1b1a12,var(--sup) 60%);border-color:rgba(255,214,10,.6);box-shadow:0 24px 70px -28px rgba(255,214,10,.35)}
+.plano h3{font-size:26px;line-height:30px}
+.prazo{color:var(--cinza);font-size:15px;line-height:22px}
+.preco{font-family:Archivo,sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.preco small{font:600 18px/1 Inter,sans-serif;color:var(--cinza);margin-right:6px;letter-spacing:0}
+.det{color:var(--cinza);font-size:14px;line-height:21px}
+.ganho{display:inline-flex;align-self:flex-start;font-size:13px;font-weight:600;color:var(--am);background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.2);border-radius:999px;padding:5px 12px}
+.plano .grow{flex-grow:1}
+.plano .btn{width:100%;margin-top:8px}
+.selo{position:absolute;top:-13px;left:28px;background:var(--am);color:#0a0a0a;font:800 11px/1 Archivo,sans-serif;letter-spacing:.14em;padding:7px 12px;border-radius:999px}
+.notas{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:21px;color:var(--cinza2)}
+
+/* dúvidas */
+.duvidas{display:flex;flex-direction:column;border-top:1px solid var(--linha);max-width:860px}
+.duvidas details{border-bottom:1px solid var(--linha)}
+.duvidas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:700 18px/26px Archivo,sans-serif;letter-spacing:-.01em}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary .ico{color:var(--cinza);transition:transform .25s}
+.duvidas details[open] summary .ico{transform:rotate(45deg);color:var(--am)}
+.duvidas details p{color:var(--cinza);padding:0 0 24px;max-width:720px}
+
+/* fim */
+.final{position:relative;overflow:hidden;border:1px solid var(--linha2);border-radius:28px;padding:64px 48px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;background:radial-gradient(70% 90% at 100% 0%,rgba(255,214,10,.12),transparent 60%),var(--sup)}
+footer{border-top:1px solid var(--linha)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--cinza2)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer nav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--cinza)}
+footer nav a:hover{color:var(--texto)}
+footer nav .ico{width:18px;height:18px}
+.flutuante{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:999px;background:var(--am);color:#0a0a0a;display:flex;align-items:center;justify-content:center;z-index:30;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .2s}
+.flutuante:hover{transform:scale(1.05)}
+
+/* entrada suave */
+.js [data-r]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js [data-r].visto{opacity:1;transform:none}
+
+@media(max-width:900px){
+.pilares,.planos{grid-template-columns:1fr}
+.passos{grid-template-columns:1fr 1fr}
+.quem{grid-template-columns:1fr}
+.provas{grid-template-columns:1fr 1fr}.provas li:nth-child(3){border-left:0}.provas li:nth-child(n+3){border-top:1px solid var(--linha)}
+}
+@media(max-width:600px){
+body{font-size:16px;line-height:25px}
+.wrap{padding-left:20px;padding-right:20px}
+header .wrap{height:64px;gap:12px}
+.simbolo{width:30px;height:30px}
+.marca{gap:10px}
+.marca span{font-size:13px}
+.marca small{font-size:9px;letter-spacing:.28em}
+.zap{min-height:42px;padding:9px 14px;font-size:14px;gap:7px;white-space:nowrap}
+.zap .longo{display:none}
+h1{font-size:38px;line-height:1.04}
+h2{font-size:30px;line-height:1.1}
+h3{font-size:18px;line-height:24px}
+.lead{font-size:17px;line-height:27px}
+.hero{padding-top:40px;padding-bottom:36px;gap:20px}
+.hero-texto{gap:20px}
+.cit{padding:26px 22px}
+.cit blockquote{font-size:16px;line-height:26px}
+.provas li{font-size:13px;line-height:18px;gap:10px;padding:16px 14px}
+.provas .ico{width:18px;height:18px}
+#resultados .bloco{padding-top:44px}
+.bloco{padding-top:72px;padding-bottom:72px;gap:32px}
+.cab{gap:14px}
+.trilho{padding:4px 20px 8px;scroll-padding:0 20px}
+.slide{flex-basis:min(80vw,340px)}
+.controles{padding:0 20px;margin-top:16px}
+.pilar,.caixa{padding:26px 22px}
+.itens{grid-template-columns:1fr}
+.item{padding:22px 20px;gap:16px}
+.selo-ico{width:42px;height:42px;border-radius:11px}
+.passos{grid-template-columns:1fr;gap:28px}
+.pedido{padding:26px 20px;border-radius:18px}
+.plano{padding:28px 22px}
+.preco{font-size:42px}
+.duvidas summary{font-size:17px;line-height:24px;padding:20px 0}
+.final{padding:44px 24px;border-radius:22px}
+.btn{font-size:16px}
+.flutuante{width:54px;height:54px;right:16px;bottom:16px}
+}
+@media(max-width:400px){.marca span{font-size:12px;letter-spacing:.07em}.simbolo{width:28px;height:28px}.zap{padding:9px 12px}h1{font-size:34px}}
+@media(max-width:350px){.zap>span{display:none}.zap{padding:9px 11px}.provas{grid-template-columns:1fr}.provas li{border-left:0!important;border-top:1px solid var(--linha)}.provas li:first-child{border-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none;transition:none}}
+</style>
+<noscript><style>#lista-planos{display:flex!important}#pedido{display:none!important}</style></noscript>
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="M16 10.2l5.5-3v9.6l-5.5-3"/></symbol>
+<symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-celular" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M5.5 16l4.5-5 3.5 3 6-7"/><path d="M15.5 7h4v4"/></symbol>
+<symbol id="i-plano" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="17" rx="2.5"/><path d="M9 4V2.8h6V4"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></symbol>
+<symbol id="i-postura" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="9" r="2"/><path d="M8.5 16.5c.6-2.1 1.9-3.3 3.5-3.3s2.9 1.2 3.5 3.3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.2 9.3v5.4l4.6-2.7z"/></symbol>
+<symbol id="i-along" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.8"/><path d="M4.5 9.5l7.5 1 7.5-1M12 10.5v4.5M12 15l-3.2 5.5M12 15l3.2 5.5"/></symbol>
+<symbol id="i-maca" viewBox="0 0 24 24"><path d="M12 7.5c-1.6-1.3-4.6-1.6-6.1.5-1.6 2.2-1.2 6.2.7 9 1.8 2.6 3.6 3.6 5.4 2.7 1.8.9 3.6-.1 5.4-2.7 1.9-2.8 2.3-6.8.7-9-1.5-2.1-4.5-1.8-6.1-.5z"/><path d="M12 7.5c0-2 .9-3.6 2.8-4.3"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+<symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></symbol>
+</defs>
+</svg>
+
+<header><div class="wrap">
+<a class="marca" href="#" aria-label="Lucas Gabriel, treinador"><svg class="simbolo" viewBox="24 24 72 72" aria-hidden="true"><path fill="#FAFAFA" d="M24 24H30V90H96V96H24Z"/><path fill="#FAFAFA" d="M35 24H96V30H35Z M64 56H96V85H90V62H64Z"/></svg><span>LUCAS GABRIEL<small>TREINADOR</small></span></a>
+<a class="btn zap" href="https://wa.me/5544998093639?text=Ol%C3%A1%20Lucas%21%20Quero%20saber%20mais%20sobre%20a%20consultoria%20online." aria-label="Fale comigo no WhatsApp"><svg class="ico-zap" aria-hidden="true"><use href="#i-zap"/></svg><span><span class="longo">Fale comigo no </span>WhatsApp</span></a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div class="brilho" aria-hidden="true"></div>
+<div class="hero-texto">
+<span class="etq" data-r>Consultoria online de treino</span>
+<h1 data-r>O problema não é falta de esforço. É treinar <span class="am">no escuro.</span></h1>
+<p class="lead" data-r>Eu monto o seu treino a partir da sua rotina, corrijo a sua execução por vídeo e mostro a sua evolução em números a cada 4 semanas.</p>
+</div>
+<figure class="hero-foto" data-r><img src="../fotos/resultado-19.jpg" alt="Antes e depois de aluna da consultoria" width="800" height="1000"><figcaption>Aluna da consultoria</figcaption></figure>
+</div>
+
+<section id="resultados" class="divisa"><div class="bloco">
+<div class="wrap cab" data-r><span class="etq">Antes e depois</span><h2>Resultados de quem <span class="am">treina comigo</span></h2><p class="lead">A cada 4 semanas, comparo as suas fotos com as do começo. Arraste para ver mais.</p></div>
+<div class="carrossel" data-carrossel data-r>
+<div class="trilho" tabindex="0" aria-label="Fotos de antes e depois">
+<figure class="slide"><img src="../fotos/resultado-07.jpg" alt="Antes e depois de aluna da consultoria" loading="eager" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-18.jpg" alt="Antes e depois de aluna da consultoria" loading="eager" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-05.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-08.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-19.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-09.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-06.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-20.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-04.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-10.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-12.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-11.jpg" alt="Antes e depois de aluna da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-01.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-14.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-13.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-21.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-16.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-15.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-02.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-03.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+<figure class="slide"><img src="../fotos/resultado-17.jpg" alt="Antes e depois de aluno da consultoria" loading="lazy" width="800" height="1000"></figure>
+</div>
+<div class="controles"><span class="contador" aria-hidden="true"><b>01</b> / 21</span><div class="setas">
+<button type="button" class="seta" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="seta" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div></div>
+</div>
+<div class="wrap"><ul class="provas" data-r>
+<li><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Correção por vídeo</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg>Resposta em até 24 horas</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-celular"/></svg>Seu treino no app</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg>Reavaliação a cada 4 semanas</li>
+</ul></div>
+</div></section>
+
+<section class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">O método</span><h2>Treino com plano, <span class="am">correção e números</span></h2><p class="lead">Se você se esforça e não vê o corpo mudar, o que falta é método. Na consultoria, ele tem três partes.</p></div>
+<div class="pilares">
+<div class="pilar" data-r><span class="num">01</span><h3>Ciência sem complicação</h3><p>Cada escolha do seu treino tem um motivo, e eu explico esse motivo em palavras simples.</p></div>
+<div class="pilar" data-r><span class="num">02</span><h3>Acompanhamento de perto</h3><p>Você grava o exercício e me manda. Eu corrijo a execução e respondo em até 24 horas.</p></div>
+<div class="pilar" data-r><span class="num">03</span><h3>Evolução que dá para medir</h3><p>Você anota cargas e repetições no app. A cada 4 semanas, recebe o relatório com os seus recordes.</p></div>
+</div>
+</div></section>
+
+<section id="depoimentos" class="divisa"><div class="bloco">
+<div class="wrap cab" data-r><span class="etq">Depoimentos</span><h2>Nas palavras de <span class="am">quem treina comigo</span></h2><p class="lead">Mensagens que recebi de alunas e alunos da consultoria.</p></div>
+<div class="carrossel" data-carrossel data-r>
+<div class="trilho" tabindex="0" aria-label="Depoimentos de alunos">
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Desde o começo acreditou em mim quando nem eu acreditava. […] Agora eu percebo quão importante foi ter um profissional como você por perto, que acabou se tornando um amigo.</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>No começo fechei a consultoria apenas por estética, mas vi que estou bem mais disposta, bem mais flexível. Sinto meu corpo menos inchado e já vi resultados, principalmente na perna.</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Estou bem contente com a consultoria. Acredito que, perto do que imaginei, superou as expectativas. Gosto bastante do treino, principalmente quando exige bastante de mim, com alguma carga ou repetição maior.</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Estou adorando os resultados, é bem visível a evolução do começo do acompanhamento pra cá. Com certeza o acompanhamento faz toda a diferença!</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Por percepção, vejo melhora em ganho de massa em algumas regiões, como bíceps e quadríceps, diminuição de gordura no abdômen e maior disposição para as tarefas diárias.</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Tive uma evolução muito boa em curto prazo. Percebi muita melhora na postura, na definição corporal e na disposição geral.</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Senti que tive resultados legais, principalmente em relação à postura. Também percebi mais definição.</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>A consultoria vem me ajudando bastante em questão dos treinos, me deixa mais disposto e me auxilia também nas atividades do dia a dia, com os alongamentos.</blockquote></figure>
+<figure class="slide cit"><svg class="aspas" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 5.6 4.7 1 12.4 0l1.2 3.6C8.6 5 6.6 8 6.4 12H13v12zm18 0V14c0-8.4 4.7-13 12.4-14l1.2 3.6C26.6 5 24.6 8 24.4 12H31v12z"/></svg><blockquote>Atendimento excelente, bem prestativo e atencioso.</blockquote></figure>
+</div>
+<div class="controles"><span class="contador" aria-hidden="true"><b>01</b> / 09</span><div class="setas">
+<button type="button" class="seta" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="seta" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div></div>
+</div>
+</div></section>
+
+<section class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">O que você recebe</span><h2>Tudo isso está em <span class="am">todos os planos</span></h2></div>
+<div class="itens" data-r>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><div><h3>Planejamento completo</h3><p>Com a sua anamnese e a sua avaliação, monto o seu protocolo de treino, com a progressão de cada semana.</p></div></div>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-celular"/></svg></span><div><h3>App de treino</h3><p>O treino de cada dia no celular, com cronômetro de descanso, espaço para anotar cargas e repetições e os seus recordes. Funciona até sem internet.</p></div></div>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg></span><div><h3>Correção por vídeo no WhatsApp</h3><p>Você grava o exercício, me envia e eu corrijo. Contato todos os dias, com resposta em até 24 horas.</p></div></div>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-postura"/></svg></span><div><h3>Avaliação postural e reavaliações</h3><p>Com as suas fotos, faço a sua avaliação postural e, a cada 4 semanas, a comparação do antes e depois.</p></div></div>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg></span><div><h3>Relatório de evolução</h3><p>A cada 4 semanas, a evolução das suas cargas e do seu volume de treino, com os seus recordes.</p></div></div>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><div><h3>Biblioteca de exercícios</h3><p>O vídeo de cada exercício, para tirar a dúvida da execução na hora.</p></div></div>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-along"/></svg></span><div><h3>Protocolo de alongamento</h3><p>Alongamentos escolhidos para você, para complementar o seu treino.</p></div></div>
+<div class="item"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-maca"/></svg></span><div><h3>Sugestão alimentar</h3><p>Cardápio com as suas calorias e a sua proteína, de acordo com a sua rotina, caso você não tenha nutricionista.</p></div></div>
+</div>
+</div></section>
+
+<section class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">Como funciona</span><h2>Do primeiro dia <span class="am">em diante</span></h2></div>
+<ol class="passos">
+<li class="passo" data-r><span class="quando">Logo após a compra</span><h3>Anamnese e fotos</h3><p>Você responde a anamnese e envia as fotos da avaliação postural, seguindo o Guia de fotos.</p></li>
+<li class="passo" data-r><span class="quando">Em seguida</span><h3>O seu planejamento</h3><p>Monto o seu protocolo de treino e coloco no app, com o treino de cada dia. O treino começa numa segunda-feira.</p></li>
+<li class="passo" data-r><span class="quando">Toda semana</span><h3>O seu treino no app</h3><p>Você treina e anota cargas e repetições. Tudo chega direto para mim, e é assim que eu acompanho você de perto.</p></li>
+<li class="passo" data-r><span class="quando">Todo dia</span><h3>Correção e WhatsApp</h3><p>Você me manda o vídeo do exercício, eu corrijo a sua execução e respondo as suas dúvidas.</p></li>
+<li class="passo" data-r><span class="quando">A cada 4 semanas</span><h3>Reavaliação e relatório</h3><p>Fotos novas, feedback do mês, comparação do antes e depois e o relatório de evolução.</p></li>
+<li class="passo" data-r><span class="quando">No fim do protocolo</span><h3>O próximo protocolo</h3><p>Com o que aprendemos neste protocolo, monto o próximo para você continuar evoluindo.</p></li>
+</ol>
+</div></section>
+
+<section class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">Para quem é</span><h2>A consultoria é <span class="am">para você</span> se…</h2></div>
+<div class="quem">
+<div class="caixa sim" data-r><ul>
+<li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Você treina, se esforça e sente que não sai do lugar.</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>A sua rotina é corrida e você precisa de um treino que caiba nela.</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Você quer entender o porquê de cada exercício, e não só copiar uma ficha.</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Você topa anotar o treino no app e gravar os exercícios para eu corrigir.</li>
+</ul></div>
+<div class="caixa nao" data-r><h3>Não é para você se…</h3><ul>
+<li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Você procura um resultado garantido em 30 dias.</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Você quer só uma ficha pronta, sem acompanhamento.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="planos" class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">Planos</span><h2>Escolha o seu <span class="am">plano</span></h2><p class="lead">Todos os planos incluem tudo o que você viu até aqui.</p></div>
+<form class="pedido" id="pedido" novalidate data-r>
+<div class="topo-pedido"><span class="selo-ico"><svg class="ico" aria-hidden="true"><use href="#i-cadeado"/></svg></span><p>Me diga o seu nome e o seu WhatsApp, e os valores aparecem aqui na hora.</p></div>
+<label for="nome">Seu nome</label>
+<input id="nome" name="nome" autocomplete="given-name" maxlength="60" required>
+<label for="zap">Seu WhatsApp, com DDD</label>
+<input id="zap" name="zap" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(44) 99999-9999" maxlength="20" required>
+<p class="erro" id="erro" role="alert"></p>
+<button class="btn cheio" type="submit" id="enviar">Ver os valores</button>
+<p class="miuda"><svg class="ico" aria-hidden="true"><use href="#i-cadeado"/></svg><span>Ao enviar, você aceita receber uma mensagem minha no WhatsApp sobre a consultoria. Seu número fica só comigo.</span></p>
+</form>
+<div id="lista-planos" hidden>
+<div class="planos">
+<div class="plano"><h3>Mensal</h3><p class="prazo">4&nbsp;semanas</p><p class="preco"><small>R$</small>197</p><p class="det">R$&nbsp;7,04 por dia</p><p class="det grow">Permanência mínima de 2 meses.</p><a class="btn" href="https://wa.me/5544998093639?text=Ol%C3%A1%20Lucas%21%20Quero%20o%20plano%20Mensal%20da%20consultoria%20online.">Quero o Mensal</a></div>
+<div class="plano destaque"><span class="selo">MAIS ESCOLHIDO</span><h3>Trimestral</h3><p class="prazo">1 protocolo de treino completo · 12&nbsp;semanas</p><p class="preco"><small>R$</small>497</p><p class="det">ou 3x&nbsp;de R$&nbsp;165,67 sem juros no cartão · R$&nbsp;5,92 por dia</p><p class="grow"><span class="ganho">Economia de R$&nbsp;94</span></p><a class="btn cheio" href="https://wa.me/5544998093639?text=Ol%C3%A1%20Lucas%21%20Quero%20o%20plano%20Trimestral%20da%20consultoria%20online.">Quero o Trimestral</a></div>
+<div class="plano"><h3>Semestral</h3><p class="prazo">2 protocolos de treino completos · 24&nbsp;semanas</p><p class="preco"><small>R$</small>897</p><p class="det">ou 6x&nbsp;de R$&nbsp;149,50 sem juros no cartão · R$&nbsp;5,34 por dia</p><p class="grow"><span class="ganho">Economia de R$&nbsp;285</span></p><a class="btn" href="https://wa.me/5544998093639?text=Ol%C3%A1%20Lucas%21%20Quero%20o%20plano%20Semestral%20da%20consultoria%20online.">Quero o Semestral</a></div>
+</div>
+<div class="notas"><p>A economia é em relação a pagar o plano mensal todo mês.</p><p>Parcelamento só no cartão de crédito. No Pix, o pagamento é à vista.</p><p>Se você se arrepender, tem até 7 dias para cancelar.</p></div>
+</div>
+</div></section>
+
+<section class="divisa"><div class="wrap bloco">
+<div class="cab" data-r><span class="etq">Dúvidas</span><h2>Perguntas que <span class="am">me fazem</span></h2></div>
+<div class="duvidas" data-r>
+<details><summary>Como você me acompanha, se é tudo online?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Pelo app e pelo WhatsApp. O que você anota no app chega para mim, e eu leio o seu treino toda semana. Os exercícios, você grava e me manda: eu corrijo a execução e respondo em até 24 horas.</p></details>
+<details><summary>Quando eu começo?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Logo depois da compra, você responde a anamnese e manda as fotos. Com isso, eu monto o seu planejamento, e o treino começa numa segunda-feira.</p></details>
+<details><summary>Preciso ter nutricionista?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Não. Se você não tiver, eu monto uma sugestão alimentar com as suas calorias e a sua proteína, de acordo com a sua rotina. Se você já tiver, a alimentação continua com ele ou com ela.</p></details>
+<details><summary>Como funciona o pagamento?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>No cartão de crédito, o trimestral sai em até 3x e o semestral em até 6x, sem juros. No Pix, o pagamento é à vista.</p></details>
+<details><summary>E se eu me arrepender?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Você tem até 7 dias depois da compra para cancelar.</p></details>
+</div>
+</div></section>
+
+<section><div class="wrap bloco" style="padding-top:24px">
+<div class="final" data-r>
+<span class="etq">Ficou com alguma dúvida?</span>
+<h2>Me conte o seu objetivo no <span class="am">WhatsApp</span></h2>
+<p class="lead">Eu explico como o seu treino ficaria na sua rotina.</p>
+<a class="btn cheio" href="https://wa.me/5544998093639?text=Ol%C3%A1%20Lucas%21%20Quero%20come%C3%A7ar%20a%20consultoria%20online."><svg class="ico-zap" aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span>© 2026 Lucas Gabriel · Treinador</span>
+<nav><a href="https://instagram.com/lucasgabriel_personal"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@lucasgabriel_personal</a><a href="https://wa.me/5544998093639"><svg class="ico" style="fill:currentColor;stroke:none" aria-hidden="true"><use href="#i-zap"/></svg>(44) 99809-3639</a></nav>
+</div></footer>
+
+<a class="flutuante" href="https://wa.me/5544998093639?text=Ol%C3%A1%20Lucas%21%20Quero%20saber%20mais%20sobre%20a%20consultoria%20online." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#i-zap"/></svg></a>
+
+<script>
+document.querySelectorAll('[data-carrossel]').forEach(function(c){
+  var t=c.querySelector('.trilho'), n=c.querySelector('.contador b'), total=t.querySelectorAll('.slide').length, parado=false, timer;
+  function passo(){var s=t.querySelector('.slide');return s?s.getBoundingClientRect().width+16:300}
+  function ir(d){
+    var fim=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
+    if(d>0&&fim) t.scrollTo({left:0,behavior:'smooth'});
+    else t.scrollBy({left:d*passo(),behavior:'smooth'});
+  }
+  function contar(){if(!n)return;var fim=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;var i=fim?total:Math.min(total,Math.round(t.scrollLeft/passo())+1);n.textContent=(i<10?'0':'')+i}
+  t.addEventListener('scroll',function(){window.requestAnimationFrame(contar)},{passive:true});
+  c.querySelectorAll('.seta').forEach(function(b){b.addEventListener('click',function(){parar();ir(+b.dataset.dir)})});
+  function parar(){parado=true;clearInterval(timer)}
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(e){t.addEventListener(e,parar,{passive:true})});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    timer=setInterval(function(){if(!parado&&!document.hidden)ir(1)},3500);
+  }
+});
+// Entrada suave das partes da página
+(function(){
+  var els=document.querySelectorAll('[data-r]');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visto')});return}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){o.observe(e)});
+})();
+</script>
+<script>
+(function(){
+  // Formulário "Consultoria Online · Ver os valores" (Drive, pasta da planilha Leads)
+  var FORM="https://docs.google.com/forms/d/e/1FAIpQLSfLeUci9W69yFEf8y9iOiU4vWxuQILk32bVRjvh9e9CkhMrvQ/formResponse";
+  var CAMPO={nome:"entry.348463724",zap:"entry.906603780",pagina:"entry.261512925"};
+  var CHAVE="consultoria:lead";
+  function $(id){return document.getElementById(id)}
+  function ler(){try{return JSON.parse(localStorage.getItem(CHAVE)||"null")}catch(e){return null}}
+  function gravar(v){try{localStorage.setItem(CHAVE,JSON.stringify(v))}catch(e){}}
+  function so(t){return (t||"").replace(/\D/g,"")}
+  function limpar(t){var d=so(t);if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);return d}
+  function formatar(d){return d.length===11?"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7):d.length===10?"("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6):d}
+  function origem(){return "Site (prévia)"}
+  function enviar(lead){
+    var corpo=new URLSearchParams();
+    corpo.set(CAMPO.nome,lead.nome);corpo.set(CAMPO.zap,formatar(lead.zap));corpo.set(CAMPO.pagina,lead.origem);
+    var ida=fetch(FORM,{method:"POST",mode:"no-cors",body:corpo}).then(function(){return true},function(){return false});
+    var espera=new Promise(function(ok){setTimeout(function(){ok(false)},5000)});
+    return Promise.race([ida,espera]);
+  }
+  function mostrar(rolar){
+    $("pedido").hidden=true;
+    var l=$("lista-planos");l.hidden=false;
+    l.querySelectorAll('[data-r]').forEach(function(e){e.classList.add('visto')});
+    if(rolar)l.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  }
+  $("zap").addEventListener("blur",function(e){var d=limpar(e.target.value);if(d.length>=10)e.target.value=formatar(d)});
+  $("pedido").addEventListener("submit",function(e){
+    e.preventDefault();
+    var nome=$("nome").value.trim().replace(/\s+/g," "),zap=limpar($("zap").value),erro=$("erro");
+    if(nome.length<2){erro.textContent="Escreva o seu nome.";$("nome").focus();return}
+    if(zap.length<10||zap.length>11){erro.textContent="Confira o seu WhatsApp, com o DDD. Exemplo: (44) 99999-9999.";$("zap").focus();return}
+    erro.textContent="";
+    var bt=$("enviar");bt.disabled=true;bt.textContent="Só um instante…";
+    var lead={nome:nome,zap:zap,origem:origem(),em:Date.now()};
+    enviar(lead).then(function(foi){lead.pendente=!foi;gravar(lead);mostrar(true)});
+  });
+  // Quem já pediu os valores neste celular vê os planos direto
+  var salvo=ler();
+  if(salvo&&salvo.nome){
+    mostrar(false);
+    if(salvo.pendente)enviar(salvo).then(function(foi){if(foi){salvo.pendente=false;gravar(salvo)}});
+  }
+})();
+</script>
+</body>
+</html>
