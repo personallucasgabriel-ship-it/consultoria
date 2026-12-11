@@ -492,7 +492,8 @@ document.querySelectorAll('[data-carrossel]').forEach(function(c){
     var lead={nome:nome,zap:zap,origem:origem(),em:Date.now()};
     enviar(lead).then(function(foi){lead.pendente=!foi;gravar(lead);mostrar(true)});
   });
-  // Quem já pediu os valores neste celular vê os planos direto
+  // Quem já pediu os valores neste celular vê os planos direto (abrir com ?limpar mostra o pedido de novo)
+  if(new URLSearchParams(location.search).has("limpar")){try{localStorage.removeItem(CHAVE)}catch(e){}}
   var salvo=ler();
   if(salvo&&salvo.nome){
     mostrar(false);
